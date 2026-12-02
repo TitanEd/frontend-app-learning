@@ -3,7 +3,7 @@ import React, { useContext, useEffect, useState } from 'react';
 
 import { Spinner } from '@openedx/paragon';
 import {
-  Assignment, Calendar, EmojiEvents, Home, LmsBook, VideoCall,
+  Assignment, Calendar, EmojiEvents, Home, LmsBook, School, VideoCall,
 } from '@openedx/paragon/icons';
 import {
   Outlet, Route, Routes, useLocation,
@@ -43,6 +43,7 @@ import PageNotFound from './generic/PageNotFound';
 import customGetUserMenuItems from './utils/customGetUserMenuItems';
 import getLearnerDashboardUrl from './utils/getLearnerDashboardUrl';
 import { useSiteFeatures, withSiteFeatures } from './useSiteFeatures';
+import { useProgramTerminology } from './useProgramTerminology';
 import messages from './messages';
 import HeaderExtras, { headerUser } from './customHeaderExtras';
 
@@ -93,6 +94,7 @@ const CustomLayoutShell = () => {
   // Sidebar items open pages of the learner dashboard MFE.
   // Entries with a `feature` are sold features a site may not have (useSiteFeatures.js).
   const siteFeatures = useSiteFeatures();
+  const programTerms = useProgramTerminology();
   const sidebarItems = withSiteFeatures([
     {
       label: intl.formatMessage(messages.sidebarDashboardTitle),
@@ -103,6 +105,12 @@ const CustomLayoutShell = () => {
       label: intl.formatMessage(messages.sidebarMyCoursesTitle),
       path: '/my-courses',
       icon: <LmsBook />,
+    },
+    {
+      label: programTerms.my || intl.formatMessage(messages.sidebarMyProgramsTitle),
+      path: '/my-programs',
+      feature: 'program_management',
+      icon: <School />,
     },
     {
       label: intl.formatMessage(messages.sidebarMyAssessmentsTitle),
