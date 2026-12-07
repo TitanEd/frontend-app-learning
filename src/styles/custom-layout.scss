@@ -2,7 +2,7 @@
 
 html,
 body {
-  overflow: hidden !important;
+  overflow: hidden;
 }
 
 html body {
@@ -80,8 +80,8 @@ html body {
 }
 
 .icon-container {
-  height: auto !important;
-  width: auto !important;
+  height: auto;
+  width: auto;
 }
 
 /* Sumac-style course header + tabs for custom UI.
@@ -91,27 +91,27 @@ html body {
 .tels-custom-learning {
   // One column shell — header, tabs, and #main-content (matches Discussions).
   .course-home-column.container-xl {
-    max-width: var(--pgn-size-container-max-width-xl) !important;
+    max-width: var(--pgn-size-container-max-width-xl);
     width: 100%;
-    margin-left: auto !important;
-    margin-right: auto !important;
-    padding-left: calc(var(--pgn-spacing-grid-gutter-width) * 0.5) !important;
-    padding-right: calc(var(--pgn-spacing-grid-gutter-width) * 0.5) !important;
-    padding-top: 1rem !important;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: calc(var(--pgn-spacing-grid-gutter-width) * 0.5);
+    padding-right: calc(var(--pgn-spacing-grid-gutter-width) * 0.5);
+    padding-top: 1rem;
     box-sizing: border-box;
   }
 
   .course-home-column > #main-content {
-    max-width: none !important;
-    width: 100% !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-    padding-left: 0 !important;
-    padding-right: 0 !important;
+    max-width: none;
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 0;
+    padding-right: 0;
   }
 
   .course-home-column .course-header {
-    margin-bottom: 0.5rem !important;
+    margin-bottom: 0.5rem;
   }
 
   .ca-breadcrumb-bg {
@@ -122,18 +122,58 @@ html body {
     padding: 0.75rem 0 0.5rem;
   }
 
+  // R7 breadcrumb: one line; long course name ellipsizes (same rule as authoring).
   .ca-breadcrumb {
     display: flex;
+    flex-wrap: nowrap;
     align-items: center;
-    flex-wrap: wrap;
+    justify-content: flex-start;
+    min-width: 0;
+    max-width: 100%;
     gap: 0;
     margin-bottom: 0.5rem;
   }
 
-  .ca-breadcrumb-icon {
+  .ca-breadcrumb .ca-breadcrumb-icon,
+  .ca-breadcrumb .ca-breadcrumb-link {
     display: inline-flex;
     align-items: center;
+    flex-grow: 0;
+    flex-shrink: 0;
+    flex-basis: auto;
+    width: auto;
+    min-width: 0 !important; // !important needed: same rule also in the other style file, both must win (checked 2026-12-02)
+    max-width: none !important; // !important needed: same rule also in the other style file, both must win (checked 2026-12-02)
+    margin: 0;
+    padding: 0;
     cursor: pointer;
+  }
+
+  .ca-breadcrumb .ca-breadcrumb-divider {
+    flex-grow: 0;
+    flex-shrink: 0;
+    flex-basis: auto;
+    width: auto;
+    min-width: 0 !important; // !important needed: same rule also in the other style file, both must win (checked 2026-12-02)
+    max-width: none !important; // !important needed: same rule also in the other style file, both must win (checked 2026-12-02)
+    margin: 0 .5rem;
+    padding: 0;
+    text-align: center;
+  }
+
+  .ca-breadcrumb .ca-breadcrumb-current {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ca-breadcrumb .ca-breadcrumb-icon .custom-icon {
+    margin-inline-end: .25rem;
   }
 
   .ca-title {
@@ -151,32 +191,32 @@ html body {
 
     .custom-instructor-toolbar,
     .bg-primary {
-      width: 100% !important;
-      max-width: none !important;
-      margin-left: 0 !important;
-      margin-right: 0 !important;
-      padding-left: 0 !important;
-      padding-right: 0 !important;
-      background-color: var(--primary, var(--pgn-color-primary-base)) !important;
-      color: var(--pgn-color-white) !important;
+      width: 100%;
+      max-width: none;
+      margin-left: 0;
+      margin-right: 0;
+      padding-left: 0;
+      padding-right: 0;
+      background-color: var(--primary, var(--pgn-color-primary-base));
+      color: var(--pgn-color-white) !important; // !important needed: same rule also in the other style file, both must win (checked 2026-12-02)
     }
 
     .custom-instructor-toolbar > .container-xl,
     .bg-primary > .container-xl {
-      max-width: var(--pgn-size-container-max-width-xl) !important;
+      max-width: var(--pgn-size-container-max-width-xl);
       width: 100%;
-      margin-left: auto !important;
-      margin-right: auto !important;
-      padding-left: calc(var(--pgn-spacing-grid-gutter-width) * 0.5) !important;
-      padding-right: calc(var(--pgn-spacing-grid-gutter-width) * 0.5) !important;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: calc(var(--pgn-spacing-grid-gutter-width) * 0.5);
+      padding-right: calc(var(--pgn-spacing-grid-gutter-width) * 0.5);
       box-sizing: border-box;
     }
   }
 
   [data-testid="instructor-toolbar"] > .bg-primary {
     .btn-inverse-outline-primary {
-      color: var(--pgn-color-btn-text-inverse-outline-primary, var(--pgn-color-white)) !important;
-      border-color: var(--pgn-color-btn-border-inverse-outline-primary, var(--pgn-color-white)) !important;
+      color: var(--pgn-color-btn-text-inverse-outline-primary, var(--pgn-color-white));
+      border-color: var(--pgn-color-btn-border-inverse-outline-primary, var(--pgn-color-white));
 
       &:hover,
       &:focus,

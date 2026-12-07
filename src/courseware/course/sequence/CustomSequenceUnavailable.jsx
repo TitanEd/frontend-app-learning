@@ -51,7 +51,7 @@ const CustomSequenceUnavailable = ({ courseId, sequenceId }) => {
 
   if (status === 'unavailable') {
     return (
-      <div className="text-center py-5 mx-auto" style={{ maxWidth: '30em' }}>
+      <div className="text-center py-5 mx-auto custom-sequence-unavailable">
         <Icon src={Lock} className="mx-auto mb-3 text-primary" size="lg" />
         <h3>{intl.formatMessage(messages.title)}</h3>
         <p>{intl.formatMessage(messages.body)}</p>
@@ -63,7 +63,7 @@ const CustomSequenceUnavailable = ({ courseId, sequenceId }) => {
   }
 
   return (
-    <p className="text-center py-5 mx-auto" style={{ maxWidth: '30em' }}>
+    <p className="text-center py-5 mx-auto custom-sequence-unavailable">
       {intl.formatMessage(sequenceMessages.loadFailure)}
     </p>
   );

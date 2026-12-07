@@ -17,28 +17,12 @@ const CustomDateSummary = ({
   <li className="p-0 mb-3 small text-dark-500">
     <div className="d-flex align-items-start">
       <span
-        className="date-summary-icon-bg d-flex align-items-center justify-content-center mr-3"
-        style={{
-          width: 40,
-          minWidth: 40,
-          maxWidth: 40,
-          height: 40,
-          borderRadius: '50%',
-          background: 'var(--pgn-color-primary-light)',
-          flexShrink: 0,
-        }}
+        className="date-summary-icon-bg d-flex align-items-center justify-content-center mr-3 custom-date-summary"
       >
-        <FontAwesomeIcon icon={faCalendarAlt} style={{ color: 'var(--pgn-color-text-muted)', fontSize: 22 }} />
+        <FontAwesomeIcon icon={faCalendarAlt} className="custom-date-summary__icon" />
       </span>
-      <div
-        style={{
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'flex-start',
-          flex: 1,
-        }}
-      >
-        <div className="font-weight-bold" style={{ fontSize: '1rem', color: 'var(--pgn-color-text-base)' }}>
+      <div className="custom-date-summary__body">
+        <div className="font-weight-bold custom-date-summary__title">
           <FormattedDate
             value={dateBlock.date}
             day="numeric"
@@ -48,7 +32,7 @@ const CustomDateSummary = ({
             {...timezoneFormatArgs}
           />
         </div>
-        <div className="date-summary-text" style={{ color: 'var(--pgn-color-text-muted)', fontSize: '0.95rem', fontWeight: 400 }}>
+        <div className="date-summary-text custom-date-summary__text">
           {dateBlock.title}
           {dateBlock.description && (
             <div className="date-summary-text mt-1">{dateBlock.description}</div>
