@@ -1,11 +1,16 @@
 // Keep in sync with tels-brand-openedx/paragon/_custom_course_tabs.scss
 // (MFE webpack cannot import the brand package path at compile time.)
 
+// Tab text on the tinted tab bar: primary-base is only ~3:1 there, so use a darker / lighter step.
+:root { --tels-tab-text: var(--pgn-color-primary-900); }
+[data-paragon-theme-variant="dark"],
+[data-theme="dark"] { --tels-tab-text: var(--pgn-color-primary-300); }
+
 @mixin tels-custom-course-tab-track-appearance {
   background-color: color-mix(in srgb, var(--pgn-color-primary-base) 12%, var(--pgn-color-bg-base));
   border-radius: var(--pgn-size-border-radius-base, 4px);
   border-bottom: none;
-  margin-bottom: 1.5rem !important;
+  margin-bottom: 1.5rem;
   font-weight: 400;
   box-sizing: border-box;
 }
@@ -15,8 +20,8 @@
   // negative margins) pushed the bar past the right edge (page scroll-x).
   width: 100%;
   max-width: 100%;
-  margin-left: 0 !important;
-  margin-right: 0 !important;
+  margin-left: 0;
+  margin-right: 0;
   padding-left: calc(var(--pgn-spacing-grid-gutter-width) * 0.5);
   padding-right: calc(var(--pgn-spacing-grid-gutter-width) * 0.5);
   box-sizing: border-box;
@@ -25,38 +30,89 @@
 
 @mixin tels-custom-course-tabs-inner-container-xl {
   > .container-xl {
-    max-width: none !important;
-    width: 100% !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-    padding-left: 0 !important;
-    padding-right: 0 !important;
-    background-color: transparent !important;
+    max-width: none;
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 0;
+    padding-right: 0;
+    background-color: transparent;
     border-radius: 0;
   }
 }
 
 @mixin tels-custom-course-tabs-nav-menu {
+  // Equal top/bottom padding inside the tinted strip (search-toggle used to
+  // add margin-bottom: 10px and leave empty space under the tabs).
+  position: relative;
+
+  .nav-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: .5rem;
+    padding-block: .5rem;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
   .nav-menu {
-    padding: 0.5rem 0;
+    padding: 0;
     margin-left: 0;
+    margin-bottom: 0;
     // Flex item of .nav-bar: allow it to shrink so the tab row scrolls inside.
     flex: 1 1 auto;
     min-width: 0;
     max-width: 100%;
+    position: relative;
+  }
+
+  .search-toggle {
+    flex: 0 0 auto;
+    margin-bottom: 0;
+    display: flex;
+    align-items: center;
   }
 
   .nav-tabs,
   .nav-underline-tabs,
   .nav.flex-nowrap {
-    // Narrow screens: the tab row scrolls by itself, not the page.
+    // Narrow screens: the tab row scrolls by itself, not the page (R2/R7).
+    position: relative;
     overflow-x: auto;
+    overflow-y: hidden;
     scrollbar-width: none;
-    border-bottom: none !important;
-    max-width: none !important;
+    -ms-overflow-style: none;
+    border-bottom: none;
+    max-width: none;
     width: 100%;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
+    margin-left: 0;
+    margin-right: 0;
+
+    &::-webkit-scrollbar {
+      display: none;
+      height: 0;
+      width: 0;
+    }
+  }
+
+  // Right-edge fade / cut-off cue while the strip scrolls sideways (R7).
+  .nav-menu::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 1.5rem;
+    pointer-events: none;
+    z-index: 1;
+    background: linear-gradient(
+      to right,
+      transparent,
+      color-mix(in srgb, var(--pgn-color-primary-base) 12%, var(--pgn-color-bg-base))
+    );
   }
 
   .nav a,
@@ -77,23 +133,23 @@
   .nav-underline-tabs .nav-link,
   .nav.flex-nowrap .nav-link,
   a.nav-item.nav-link {
-    color: var(--pgn-color-primary-base) !important;
-    border: none !important;
-    border-bottom: none !important;
-    border-bottom-color: transparent !important;
-    border-top: none !important;
-    border-left: 0 !important;
-    border-right: 0 !important;
+    color: var(--tels-tab-text) !important; // !important needed: overrides a Paragon/Bootstrap rule (checked 2026-12-02)
+    border: none;
+    border-bottom: none;
+    border-bottom-color: transparent;
+    border-top: none;
+    border-left: 0;
+    border-right: 0;
     border-radius: 0;
-    background-color: transparent !important;
-    background: transparent !important;
-    padding: 0.5rem 1rem !important;
-    margin: 0 !important;
+    background-color: transparent;
+    background: transparent;
+    padding: 0.5rem 1rem;
+    margin: 0;
     font-weight: 400;
 
     &:hover,
     &:focus {
-      color: var(--pgn-color-primary-base) !important;
+      color: var(--tels-tab-text) !important;
       background-color: transparent !important;
       background: transparent !important;
       border-radius: 0.5rem;
@@ -102,20 +158,20 @@
     }
 
     &.active {
-      background-color: var(--pgn-color-bg-base) !important;
-      background: var(--pgn-color-bg-base) !important;
-      border-bottom: none !important;
-      border-bottom-color: transparent !important;
+      background-color: var(--pgn-color-bg-base);
+      background: var(--pgn-color-bg-base);
+      border-bottom: none;
+      border-bottom-color: transparent;
       border-radius: 0.5rem;
       font-weight: 600;
-      color: var(--pgn-color-primary-base) !important;
+      color: var(--tels-tab-text) !important; // !important needed: overrides a Paragon/Bootstrap rule (checked 2026-12-02)
     }
   }
 
   .btn.btn-link.nav-link {
-    color: var(--pgn-color-primary-base) !important;
-    border: none !important;
-    background-color: transparent !important;
+    color: var(--tels-tab-text);
+    border: none;
+    background-color: transparent;
 
     &:hover,
     &:focus {

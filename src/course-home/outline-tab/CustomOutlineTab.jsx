@@ -21,6 +21,7 @@ import { useModel } from '../../generic/model-store';
 import WelcomeMessage from './widgets/WelcomeMessage';
 import ProctoringInfoPanel from './widgets/ProctoringInfoPanel';
 import AccountActivationAlert from '../../alerts/logistration-alert/AccountActivationAlert';
+import courseImagePlaceholder from '../../product-tours/newUserCourseHomeTour/course_home_tour_modal_hero.png';
 
 const CustomOutlineTab = ({
   intl,
@@ -104,11 +105,11 @@ const CustomOutlineTab = ({
           />
         </div>
         <div className="col col-12 col-md-8 custom-outline-tab-content">
-          <Card className="mb-4 shadow-sm " style={{ borderRadius: '12px', overflow: 'hidden' }}>
+          <Card className="mb-4 shadow-sm custom-outline-course-card">
             <div className="row no-gutters align-items-center custom-course-display-outline">
               <div className="col-12 col-md-auto">
                 <img
-                  src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80"
+                  src={courseImagePlaceholder}
                   alt={intl.formatMessage(customMessages.courseImageAlt)}
                   className="course-card-image-responsive"
                 />
@@ -117,13 +118,7 @@ const CustomOutlineTab = ({
                 <Card.Body>
                   <Badge variant="light" className="mb-2 text-dark">{intl.formatMessage(customMessages.courseBadge)}</Badge>
                   <div className="h4 font-weight-bold mb-2">{title}</div>
-                  <div
-                    className="mb-3 text-muted course-outline-tab-short-description"
-                    style={{
-                      maxWidth: 500,
-                      height: 110,
-                    }}
-                  >
+                  <div className="mb-3 text-muted course-outline-tab-short-description">
                     {shortDescriptionFromMeta}
                   </div>
                   {resumeCourseUrl && (

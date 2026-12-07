@@ -3,7 +3,22 @@ import Chart from 'react-apexcharts';
 import { injectIntl, intlShape } from '@edx/frontend-platform/i18n';
 import DroppableAssignmentFootnote from './DroppableAssignmentFootnote';
 import messages from '../messages';
-import { tokenPalette } from '../../../../utils/tokenColor';
+import { tokenColor, tokenPalette } from '../../../../utils/tokenColor';
+
+// Split a long axis label into lines of at most `max` characters (whole words), so ApexCharts
+// draws it on several lines instead of running past the chart edge.
+const splitLabel = (label, max = 10) => {
+  const lines = [];
+  String(label || '').split(' ').forEach((word) => {
+    const last = lines[lines.length - 1];
+    if (last && (`${last} ${word}`).length <= max) {
+      lines[lines.length - 1] = `${last} ${word}`;
+    } else {
+      lines.push(word);
+    }
+  });
+  return lines;
+};
 
 const CustomGradeSummaryTable = ({
   intl,
@@ -40,13 +55,14 @@ const CustomGradeSummaryTable = ({
     },
   ];
 
-  const chartCategories = assignmentPolicies.map(assignment => assignment.type);
+  const chartCategories = assignmentPolicies.map(assignment => splitLabel(assignment.type));
 
   const chartOptions = {
     chart: {
       type: 'bar',
       height: 350,
       stacked: false,
+      foreColor: tokenColor('--pgn-color-text-base', '#454545'),
       toolbar: {
         show: true,
       },
@@ -71,6 +87,13 @@ const CustomGradeSummaryTable = ({
     },
     xaxis: {
       categories: chartCategories,
+      labels: {
+        rotate: 0,
+        rotateAlways: false,
+        hideOverlappingLabels: false,
+        trim: true,
+        maxHeight: 90,
+      },
       title: {
         text: intl.formatMessage(messages.assignmentType),
       },
@@ -89,6 +112,7 @@ const CustomGradeSummaryTable = ({
       opacity: 1,
     },
     tooltip: {
+      x: { formatter: (val) => (Array.isArray(val) ? val.join(' ') : val) },
       y: {
         formatter(val) {
           return `${val}%`;

@@ -1,5 +1,6 @@
 import { getConfig } from '@edx/frontend-platform';
-import { defineMessages, IntlShape } from '@edx/frontend-platform/i18n';
+import { defineMessages } from '@edx/frontend-platform/i18n';
+import type { IntlShape } from 'react-intl';
 
 import getLearnerDashboardUrl from './getLearnerDashboardUrl';
 

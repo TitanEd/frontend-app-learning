@@ -4,7 +4,6 @@ import { breakpoints, useWindowSize } from '@openedx/paragon';
 import { useContextId } from '../../data/hooks';
 import { useModel } from '../../generic/model-store';
 
-
 import { useGetExamsData } from './hooks';
 import CustomProgressTab from './CustomProgressTab';
 
