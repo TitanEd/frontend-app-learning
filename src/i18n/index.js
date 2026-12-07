@@ -5,7 +5,6 @@
 //
 
 import messagesFromFrontendPlatform from './messages/frontend-platform';
-import messagesFromFrontendPluginNotifications from './messages/frontend-plugin-notifications';
 import messagesFromParagon from './messages/paragon';
 import messagesFromFrontendComponentHeader from './messages/frontend-component-header';
 import messagesFromFrontendComponentFooter from './messages/frontend-component-footer';
@@ -14,7 +13,6 @@ import messagesFromFrontendAppLearning from './messages/frontend-app-learning';
 
 export default [
   messagesFromFrontendPlatform,
-  messagesFromFrontendPluginNotifications,
   messagesFromParagon,
   messagesFromFrontendComponentHeader,
   messagesFromFrontendComponentFooter,
